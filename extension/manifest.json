@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Jobdesk",
+  "version": "4.0.1",
+  "description": "Jobs and applications in one focused sidebar. Scrape the current page, review matches, and apply.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "storage",
+    "alarms",
+    "nativeMessaging",
+    "offscreen",
+    "downloads"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:18765/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "Open Jobdesk"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "optional_permissions": [
+    "tabs"
+  ]
+}

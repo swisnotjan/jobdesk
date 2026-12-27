@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "linkedom": "^0.18.14"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:scraper": "node --test collect.test.mjs store.test.mjs"
+  }
+}

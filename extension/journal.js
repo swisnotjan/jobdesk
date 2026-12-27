@@ -1,0 +1,7 @@
+import {normalizeJobLocation} from './location.js';
+// Public portable format. Runtime queues, credentials and browser field handles are not archival data.
+export const JOURNAL_FORMAT='jobdesk.journal',JOURNAL_VERSION=1;
+const fields=['id','url','aliases','title','company','location','listed_location','location_resolution','description','description_truncated','description_captured_at','description_source','snapshots','facts','origin_name','origin_url','method','status','archived_at','saved','country','created','collection_id','collection_index','updated','last_seen_at','published_at','expires_at','applied_at','status_history','assessment','assessment_meta','letter','letter_meta','letter_candidate','letter_previous','notes','application_url','application_answers'];
+export function journalSnapshot(state){
+  return {format:JOURNAL_FORMAT,schema_version:JOURNAL_VERSION,journal_id:state.journal_id,revision:state.revision||0,exported_at:new Date().toISOString(),profile_revision:state.profile_revision||0,profile:state.profile||'',profile_context:state.profile_context||'',profile_files:state.profile_files||[],letter_style:state.letter_style||'',jobs:state.jobs.map(normalizeJobLocation).map(j=>{const value={};for(const key of fields)if(j[key]!==undefined)value[key]=j[key];if(j.prepared?.page_url)value.application_url=j.prepared.page_url;if(j.prepared?.answers)value.application_answers=j.prepared.answers.map(a=>({question:j.prepared.fields?.find(f=>f.id===a.field_id)?.label||'',answer:a.answer,needs_input:!!a.needs_input}));return value;})};
+}

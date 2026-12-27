@@ -1,0 +1,15 @@
+data/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.app/
+*.zip
+*.sqlite*
+*.log
+.env*
+local.json
+*.local.json
+auth.json
+token
+tests/node_modules

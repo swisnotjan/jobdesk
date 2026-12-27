@@ -1,0 +1,369 @@
+/* App layout only. Basecoat's default Vega tokens and components are unmodified. */
+body{min-width:280px}
+[hidden]{display:none!important}
+.appHeader{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.5rem;padding:1rem;background:var(--background);border-bottom:1px solid var(--border)}
+.workspaceTabs{flex:1;min-width:0}.workspaceTabs nav{width:100%}.workspaceTabs [role=tab]{flex:1}
+.iconButton img{width:1rem;height:1rem}
+main{padding:1rem 1rem 11rem;max-width:42rem;margin-inline:auto}
+#settings{padding-bottom:2rem}
+.listFilters,.stack{display:grid;gap:.75rem}
+.filterRow{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.filterRow select{width:100%;min-width:0}#statusFilter{grid-column:1/-1}
+.listInfo{display:flex;align-items:center;margin:1.25rem 0 .75rem}.listMeta{font-size:.75rem;color:var(--muted-foreground)}
+#jobs,#applyContent{display:grid;gap:1rem}
+.jobTitle{text-align:left;cursor:pointer}.jobHeading{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.summary{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.actionDock{position:fixed;bottom:0;inset-inline:0;z-index:20;display:grid;gap:.5rem;padding:1rem;background:var(--background);border-top:1px solid var(--border)}
+.actionDock>p{font-size:.75rem;max-height:3rem;overflow:auto}.actionDock>.btn{width:100%}
+.applyToolbar,.toolbar,.letterTools,.sectionHeading,.pager{display:flex;align-items:center;gap:.5rem}.applyToolbar>.btn{flex:1}.toolbar,.letterTools{flex-wrap:wrap}.letterTools>button:first-child{margin-right:auto}
+.more{position:relative}.more>summary{list-style:none}.more>summary::-webkit-details-marker{display:none}
+.menu{right:0;top:calc(100% + .5rem);min-width:0}
+.letterSection textarea{field-sizing:fixed;min-height:10rem;resize:vertical}
+.expandable{border-top:1px solid var(--border);padding-block:1rem;font-size:.875rem}.expandable>summary,.smallDetails>summary,.fitDetails>summary{cursor:pointer}.sectionBody{display:grid;gap:.75rem;padding-top:1rem}
+.smallDetails,.fitDetails{font-size:.875rem}.smallDetails>input{margin-top:.75rem}
+.prose{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.875rem}.prose p+p{margin-top:.75rem}.prose a{display:block;margin-top:.5rem;text-decoration:underline}
+.risk,.notice{font-size:.875rem;color:var(--muted-foreground)}
+.settingsSection{display:grid;gap:.75rem;border-top:1px solid var(--border);padding-top:1.5rem;margin-top:1.5rem}.checkLabel{display:flex;align-items:center;gap:.5rem}.fileButton{cursor:pointer}.fileButton input{display:none}
+.empty{display:grid;justify-items:center;gap:.75rem;padding:4rem 1rem;text-align:center}.empty h1,.empty h2{font-weight:600}.empty p{font-size:.875rem;color:var(--muted-foreground);max-width:24rem}
+.pager{justify-content:space-between;margin-top:1rem;font-size:.75rem}.answer{display:grid;gap:.5rem;margin-top:1rem}
+#applicationStatus{max-width:10rem}#workspaceMode:empty,#letterSaved:empty,#taskStatus:empty{display:none}
+
+/* Compact composition uses Basecoat's built-in small Card variant. */
+#jobs{gap:.625rem}
+.job .summary{-webkit-line-clamp:2}
+.jobHeading{margin-top:.375rem}
+.uiIcon{width:1rem;height:1rem;flex-shrink:0;display:inline-block}
+.dark .uiIcon,.dark .iconButton img{filter:invert(1)}
+.actionDock{gap:.5rem}
+main{padding-bottom:9rem}
+.applyOverview{display:grid;gap:1rem}
+.applyOverview>header{display:grid;gap:.5rem}
+.applyOverview h2{font-size:1rem;font-weight:600;line-height:1.5}
+#currentMeta{font-size:.875rem;color:var(--muted-foreground)}
+#jobSummary{font-size:.875rem;line-height:1.65}
+.letterSection{border-top:1px solid var(--border);padding-top:1.25rem;display:grid;gap:.75rem}
+.letterSection>header{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.letterSection h2{font-size:.875rem;font-weight:600}
+#letterSaved{font-size:.75rem;color:var(--muted-foreground)}
+.letterSection textarea{min-height:12rem}
+.letterTools{gap:.25rem}
+#applyContent{gap:1.5rem}
+/* Pin the native details menu inside the panel, overriding anchor positioning only. */
+.more>.menu{position:absolute;inset:auto 0 auto auto;top:calc(100% + .5rem);translate:none;transform:none;position-anchor:auto;width:max-content;min-width:0;max-width:calc(100vw - 2rem);z-index:30}
+.more [role=menuitem]{white-space:normal}
+.settingsSection{gap:1rem;margin-top:1.25rem;padding-top:1.25rem}
+#workspaceMode{margin-top:.5rem}
+.countdown{position:relative;width:1.5rem;height:1.5rem;border-radius:50%;display:inline-grid;place-items:center;flex-shrink:0;background:conic-gradient(currentColor calc(var(--remaining) * 1turn),var(--border) 0);transition:--remaining 1s linear}
+.countdown::before{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--background)}
+.countdown>span{position:relative;font-size:.5625rem;font-variant-numeric:tabular-nums;line-height:1}
+@property --remaining{syntax:"<number>";inherits:false;initial-value:1}
+.isSpinning{animation:jobdesk-spin 1s linear infinite}
+@keyframes jobdesk-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.countdown{transition:none}.isSpinning{animation:none}}
+/* Icon slots preserve native input/select behavior. */
+.iconControl{position:relative;min-width:0}
+.iconControl>.uiIcon{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);pointer-events:none;opacity:.55}
+.iconControl>.input,.iconControl>.select{padding-left:2.25rem;width:100%}
+.filter-statusFilter{grid-column:1/-1}
+.vectorIcon{background:currentColor;mask-size:contain;mask-repeat:no-repeat;mask-position:center;filter:none!important}
+.btn:not([data-variant])>img.uiIcon{filter:invert(1)}
+.dark .btn:not([data-variant])>img.uiIcon{filter:none}
+#fillHint,#queueStatus{display:none}
+.settingsTitle{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
+#settings .settingsSection{margin-top:0;padding-top:0;border:0;gap:.875rem}
+#settings .settingsSection+.settingsSection{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.settingsSection>header{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.settingsSection h2{font-size:.875rem;font-weight:600}
+.settingsSection .toolbar{margin:0;gap:.5rem}
+.fileDrop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5rem;min-height:8rem;padding:1.25rem;border:1px dashed var(--border);border-radius:var(--radius);font-size:.875rem;cursor:pointer;transition:background .15s,border-color .15s}
+.fileDrop>.uiIcon{width:1.25rem;height:1.25rem;opacity:.6}
+.fileDrop input{display:none}
+.fileDrop:hover,.fileDrop.dragOver{background:var(--muted);border-color:var(--ring)}
+.fileDrop:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.dialogClose{margin-left:auto}
+#addForm>header{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.linkDrop{display:grid;gap:.75rem;justify-items:center;padding:1rem;border:1px dashed var(--border);border-radius:var(--radius)}
+.linkDrop>.uiIcon{opacity:.5}
+body.dragging .linkDrop{border-color:var(--ring);background:var(--muted)}
+.more [role=menuitem]{gap:.5rem}
+
+/* The viewport never scrolls: only the middle content pane can overscroll. */
+html{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh;overflow:hidden;overscroll-behavior:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.appHeader{position:relative;top:auto;grid-row:1;flex-shrink:0;z-index:40}
+.contentScroll{grid-row:2;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+.contentScroll>main{width:100%;padding-bottom:1.5rem}
+.actionDock{position:relative;inset:auto;grid-row:3;z-index:40}
+#settings{padding-bottom:2rem}
+button:not(:disabled),a[href],select:not(:disabled),summary,[role=button]:not([aria-disabled=true]),[role=tab],label[for],label:has(input[type=file]),.job{cursor:pointer}
+button:disabled,select:disabled,[aria-disabled=true]{cursor:not-allowed}
+.uiIcon{pointer-events:none}
+.archiveAction:is([data-variant=destructive],[data-variant=outline]){color:var(--destructive)}
+.archiveAction:is([data-variant=destructive],[data-variant=outline]):hover,.archiveAction:is([data-variant=destructive],[data-variant=outline]):focus-visible{color:var(--destructive);background:color-mix(in srgb,var(--destructive) 10%,var(--background))}
+#profileContext{field-sizing:fixed;min-height:18rem;resize:vertical}
+.connectionRow{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.connectionStatus{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;white-space:nowrap}
+.connectionDot{width:.5rem;height:.5rem;flex-shrink:0;border-radius:50%;background:currentColor}
+.connectionStatus[data-state=connected]{color:var(--color-green-600,#16a34a)}
+.connectionStatus[data-state=connecting]{color:var(--color-yellow-600,#ca8a04)}
+.connectionStatus[data-state=disconnected]{color:var(--destructive)}
+#checkHelper{width:auto}
+/* Explicit row direction overrides the dialog's stacked mobile header default. */
+#addDialog{width:calc(100% - 2rem);max-width:26rem}
+#addDialog #addForm{min-width:0;gap:1.25rem}
+#addDialog #addForm>header{display:flex;flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:1rem}
+#addDialog #addForm>header h2{flex:1;min-width:0}
+#addDialog #cancelAdd{position:static;flex:0 0 auto;margin:0;transform:none}
+#addDialog #addForm>section{min-width:0}
+#addDialog #addForm>footer{display:flex;flex-direction:row}
+#submitAdd{width:100%}
+.linkDrop{gap:.75rem;padding:1.25rem .875rem;min-width:0}
+.linkDrop>.input{min-width:0;width:100%}
+.linkDropHint{font-size:.75rem;color:var(--muted-foreground);text-align:center}
+.letterTools{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.25rem}
+.letterTools>button:first-child{margin-right:0}
+#makeLetter,#copyLetter,#letterPdf{padding-inline:.5rem;min-width:0}
+#makeLetter{white-space:normal}
+@media(max-width:300px){.appHeader{gap:.25rem;padding:.75rem}.contentScroll>main{padding-inline:.75rem}.connectionRow{gap:.75rem}.letterTools{grid-template-columns:1fr auto}.letterTools>#makeLetter{grid-column:1/-1}}
+
+/* One sidebar type scale: 18 title / 16 screen / 14 body+controls / 12 metadata. */
+body{font-size:.875rem;line-height:1.5;color:var(--foreground)}
+.headerTitle{flex:1;min-width:0;font-size:1rem;font-weight:600;line-height:1.5;letter-spacing:-.015em;margin:0}
+.appHeader{gap:.5rem;min-height:4rem;padding:.75rem 1rem}
+.contentScroll .input,.contentScroll .select,.contentScroll .textarea,.dialog .input,.dialog .textarea{font-size:.875rem;line-height:1.5}
+.btn,.menuItem{font-size:.875rem}
+.job.card[data-size=sm]>header>h2{font-size:.875rem;font-weight:600;line-height:1.45;letter-spacing:0}
+.job.card>header>p{font-size:.75rem;line-height:1.5;color:var(--muted-foreground)}
+.job .summary{font-size:.875rem;line-height:1.55;color:var(--foreground)}
+.badge,.listMeta,.savedStatus{font-size:.75rem;line-height:1.4}
+.jobHeading{gap:.375rem;margin-top:.25rem}
+.applyOverview h2{font-size:1.125rem;font-weight:600;line-height:1.4;letter-spacing:-.015em}
+#currentMeta{font-size:.75rem;color:var(--muted-foreground)}
+#jobSummary,.prose{font-size:.875rem;line-height:1.6}
+.letterSection h2,.settingsSection h2{font-size:.875rem;font-weight:600;line-height:1.5}
+#letterSaved,.linkDropHint,.fileDrop>.text-xs{font-size:.75rem;color:var(--muted-foreground)}
+.fileDrop,.connectionStatus,.profileFile{font-size:.875rem}
+.input::placeholder,.textarea::placeholder{color:var(--muted-foreground);opacity:.8}
+#profileContext{line-height:1.6}
+#addForm>header h2,#answersDialog h2{font-size:1rem;font-weight:600;line-height:1.5}
+.letterTools{display:flex;justify-content:flex-end;gap:.25rem}
+.letterTools>button:first-child{margin-right:0}
+#copyLetter,#letterPdf{padding-inline:.5rem}
+#settings .settingsSection:first-of-type{margin-top:0}
+#letterSaved[data-state=working],.verdict-processing{color:var(--color-blue-700,#1d4ed8)}
+#letterSaved[data-state=error]{color:var(--destructive)}
+.badge.verdict-yes{color:var(--color-green-700,#15803d);background:color-mix(in srgb,var(--color-green-600,#16a34a) 9%,var(--background));border-color:transparent}
+.badge.verdict-maybe{color:var(--color-amber-700,#b45309);background:color-mix(in srgb,var(--color-amber-500,#f59e0b) 10%,var(--background));border-color:transparent}
+.badge.verdict-no{color:var(--muted-foreground);background:var(--muted);border-color:transparent}
+#detailStatus[data-status=interview],#detailStatus[data-status=offer]{color:var(--color-green-700,#15803d);border-color:color-mix(in srgb,var(--color-green-600,#16a34a) 25%,var(--border))}
+#detailStatus[data-status=rejected]{color:var(--muted-foreground)}
+/* Allow the browser's native elastic effect in the content scroller only.
+   No synthetic wheel animation; availability follows Dia/macOS behavior. */
+html,body{overflow:clip;overscroll-behavior:auto}
+.contentScroll{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;isolation:isolate}
+.queueHint{margin-left:auto;font-size:.75rem;color:var(--muted-foreground);text-align:right}
+.queueHint[data-action=settings]{color:var(--foreground);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.queueHint:disabled{opacity:1;cursor:default}
+.listInfo{gap:.75rem;flex-wrap:wrap}
+.dataStatus{font-size:.75rem;line-height:1.5;color:var(--muted-foreground)}
+.badge[data-status=interview],.badge[data-status=offer]{color:var(--color-green-700,#15803d)}
+.badge.processing-processing{color:var(--color-blue-700,#1d4ed8);background:color-mix(in srgb,var(--color-blue-600,#2563eb) 8%,var(--background))}
+.badge.processing-needs_description,.badge.processing-failed{color:var(--destructive)}
+.badge[data-status=interview],.badge[data-status=offer]{border-color:color-mix(in srgb,var(--color-green-600,#16a34a) 25%,var(--border))}
+/* List cards: metadata first, a stable action slot, then a two-line title. */
+.job.card[data-size=sm]>header{position:relative;gap:.5rem}
+.cardTop{display:flex;align-items:center;gap:.375rem;justify-content:space-between;min-height:1.5rem}
+.cardMeta{display:flex;align-items:center;gap:.375rem;flex-wrap:wrap;min-width:0;flex:1}
+.addedAt{font-size:.6875rem;color:var(--muted-foreground);white-space:nowrap;margin-left:.125rem;line-height:1.5}
+.jobTitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;width:100%;overflow-wrap:anywhere}
+.cardMore{flex:0 0 auto;opacity:0;transition:opacity .12s}
+.job:hover .cardMore,.job:focus-within .cardMore,.cardMore[open]{opacity:1}
+.cardMore>.menu{z-index:35}
+.job:has(.cardMore[open]){position:relative;z-index:30}
+.cardCheckbox{flex:0 0 auto;margin:.25rem;cursor:pointer}
+.job.isSelected{border-color:var(--ring);background:var(--muted)}
+.collectionActions{display:grid;gap:.5rem}
+.selectionBar{display:grid;gap:.5rem;width:100%}
+.selectionHeading,.selectionControls{display:flex;align-items:center;gap:.5rem;min-height:2rem}
+.selectionHeading{justify-content:space-between;font-size:.8125rem;font-weight:500}
+.selectionControls>.btn{flex:1}
+.pageSelection{display:flex;align-items:center;gap:.5rem;font-size:.75rem;cursor:pointer;margin-right:auto}
+#bulkArchive{color:var(--destructive)}
+#pagination{justify-content:center;gap:.125rem;flex-wrap:wrap;padding-block:.5rem}
+#pagination .btn[aria-current=page]{font-weight:600;background:var(--muted)}
+.pageEllipsis{padding-inline:.25rem;color:var(--muted-foreground);font-size:.875rem}
+.queueHint[data-action=toggle]{display:inline-flex;align-items:center;gap:.375rem;color:var(--muted-foreground);font-size:.75rem;font-weight:500;padding:.25rem .375rem;border-radius:var(--radius);text-decoration:none;cursor:pointer;white-space:nowrap}
+.queueHint[data-action=toggle]:hover{background:var(--muted);color:var(--foreground)}
+.queueHint[data-action=toggle]:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.queueHint>.uiIcon{width:.875rem;height:.875rem}
+@media(hover:none){.cardMore{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cardMore{transition:none}}
+@media(max-width:300px){.selectionControls>.btn{padding-inline:.5rem}.cardMeta{gap:.25rem}}
+.job.card,.job.card>header{overflow:visible}
+.cardMore.opensUp>.menu{top:auto;bottom:calc(100% + .5rem)}
+
+/* Quiet top notification: one aligned message row, compact actions. */
+.cardTop .cardMeta{align-self:center;min-height:1.5rem}
+.cardMore>summary{display:flex;align-items:center;justify-content:center}
+.savedMark{width:.875rem;height:.875rem;color:var(--foreground)}
+.matchText{font-size:.75rem;line-height:1.4;color:var(--muted-foreground);font-weight:400}
+.badge[data-status=ready]{color:var(--foreground)}
+.badge[data-status=withdrawn],.badge[data-status=rejected],.badge[data-status=skipped]{color:var(--muted-foreground)}
+#addDialog{padding:0}
+#addDialog #addForm{gap:.875rem;padding:1rem}
+#addDialog #addForm>section{display:grid;gap:.5rem}
+.manualLabel{font-size:.8125rem;font-weight:500}
+#addDescription{min-height:7.5rem;max-height:35dvh;resize:vertical}
+#linkDrop+.manualLabel{margin-top:.25rem}
+
+.collectionActions,.selectionBar{height:5rem;grid-template-rows:1fr 1fr}
+.selectionHeading,.selectionControls{min-height:0}
+#addDialog .linkDrop{padding:.75rem;gap:.5rem}
+#addDialog .linkDrop>.uiIcon{display:none}
+
+.searchRow{display:flex;align-items:center;gap:.5rem;min-width:0}
+.searchRow>.iconControl{flex:1;min-width:0}
+#toggleFilters{position:relative;flex:none}
+#toggleFilters[aria-expanded=true]{background:var(--muted)}
+#toggleFilters.hasFilters:after{content:'';position:absolute;right:.3rem;top:.3rem;width:.3rem;height:.3rem;border-radius:50%;background:var(--foreground)}
+.more>.menu{width:max-content;min-width:0}
+.more [role=menuitem]{white-space:nowrap}
+.dark .badge[data-status=interview],.dark .badge[data-status=offer]{color:var(--color-green-400,#4ade80)}
+.dark .badge.processing-processing{color:var(--color-blue-400,#60a5fa)}
+.dark .connectionStatus[data-state=connected]{color:var(--color-green-400,#4ade80)}
+.dark .connectionStatus[data-state=connecting]{color:var(--color-yellow-400,#facc15)}
+
+#captureDialog>form{width:calc(100vw - 2rem);max-width:30rem;padding:1rem;gap:.875rem}
+#captureForm>header{flex-direction:row;align-items:center;justify-content:space-between;gap:.5rem}
+#captureForm>header h2{font-size:.9375rem;font-weight:600}
+#captureForm>section{min-height:0;overflow:auto;gap:.5rem}
+#captureForm label{font-size:.8125rem;font-weight:500}
+#captureForm label:not(:first-child){margin-top:.25rem}
+#captureSource{font-size:.75rem;color:var(--muted-foreground);overflow-wrap:anywhere;text-decoration:underline}
+.captureHint{font-size:.75rem;line-height:1.5;color:var(--muted-foreground)}
+#captureForm>footer{display:flex;flex-direction:row}
+#confirmCapture{width:100%}
+
+.queueHint[data-action=retry],.queueHint[data-action=connect],.queueHint[data-action=settings]{display:inline-flex;align-items:center;gap:.375rem;font-size:.75rem;font-weight:500;padding:.25rem .375rem;border-radius:var(--radius);text-decoration:none;cursor:pointer}
+.queueHint[data-action=retry]{color:var(--color-amber-600,#d97706)}
+.dark .queueHint[data-action=retry]{color:var(--color-amber-400,#fbbf24)}
+.queueHint:hover{background:var(--muted)}
+.queueHint:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+
+.connectionStatus[data-state=setup] .connectionDot{background:var(--color-amber-500,#f59e0b)}
+
+/* Application: facts, decision context and a single editable letter. */
+.summarySection{display:grid;gap:.375rem;min-width:0}
+.summarySection h3{font-size:.75rem;line-height:1.5;font-weight:500;color:var(--muted-foreground)}
+.summarySection p,.summarySection li{font-size:.875rem;line-height:1.65;overflow-wrap:anywhere;white-space:pre-line}
+.summarySection ul{padding-left:1.125rem;display:grid;gap:.375rem;list-style:disc}
+.assessmentSections{display:grid;gap:1rem}
+.detailFacts{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;row-gap:.375rem;font-size:.75rem;line-height:1.5}
+.detailFacts dt{color:var(--muted-foreground)}
+.detailFacts dd{margin:0;overflow-wrap:anywhere}
+#letterSaved{display:inline-flex;align-items:center;gap:.375rem;flex-shrink:0}
+#letterSaved>.uiIcon{width:.75rem;height:.75rem}
+#undoLetter{margin-right:auto;font-size:.75rem}
+#letterDraftDialog{width:calc(100% - 2rem);max-width:30rem;padding:0}
+.letterDraftPanel{display:grid;gap:1rem;padding:1rem;max-height:85dvh}
+.letterDraftPanel>header{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.letterDraftPanel h2{font-size:1rem;font-weight:600}
+.letterDraftPanel>section{overflow:auto;min-height:0}
+.letterDraftPanel>footer{display:flex;justify-content:flex-end;gap:.5rem}
+.letterSection #letterBody{field-sizing:content;min-height:12rem;max-height:min(60dvh,34rem);resize:vertical;font-size:.875rem;line-height:1.7}
+/* Original description is a contained document, not a second application page. */
+#sourceDialog{border:1px solid var(--border);border-radius:var(--radius-xl);background:var(--background);color:var(--foreground);overflow:hidden;box-shadow:var(--shadow-xl)}
+#sourceDialog::backdrop{background:rgb(0 0 0 / .5);backdrop-filter:blur(4px)}
+.sourcePanel>header{flex-shrink:0;background:var(--background)}
+#sourceDescription{min-height:0;overscroll-behavior:contain;white-space:normal}
+#sourceDescription p{margin:0 0 .875rem}
+#sourceDescription h3{font-size:.875rem;font-weight:600;margin:1.25rem 0 .5rem}
+#sourceDescription h3:first-child{margin-top:0}
+#sourceDescription ul{list-style:disc;padding-left:1.125rem;margin:.5rem 0 1rem;display:grid;gap:.375rem}
+#closeSource{flex-shrink:0;color:var(--foreground)}
+#sourceDialog>.sourcePanel{padding:0;gap:0;display:flex;flex-direction:column;background:var(--background)}
+#sourceDialog .sourcePanel>header{display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:.75rem;text-align:left;padding:1rem}
+#sourceDialog .sourcePanel>header>div{min-width:0;flex:1}
+#sourceDialog #closeSource{width:2rem;height:2rem;min-width:2rem;flex:0 0 2rem;margin:0}
+#sourceDialog #sourceDescription{padding:1rem}
+
+/* Shared finishing rules: Basecoat controls, one dialog shell and type scale. */
+.dialog{width:calc(100% - 2rem);max-width:30rem;max-height:calc(100dvh - 2rem);padding:0;overflow:hidden;background:var(--background);color:var(--foreground);border:1px solid var(--border);border-radius:var(--radius-xl);box-shadow:var(--shadow-xl)}
+.dialog::backdrop{background:rgb(0 0 0 / .4);backdrop-filter:blur(4px)}
+.dialog>form,.dialog>.letterDraftPanel,.dialog>div:not(.sourcePanel){display:flex;flex-direction:column;gap:.875rem;padding:1rem;max-height:calc(100dvh - 2rem);min-height:0}
+.dialog>form>header,.dialog>.letterDraftPanel>header,.dialog>div:not(.sourcePanel)>header{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:.75rem;flex-shrink:0;text-align:left}
+.dialog header h2{font-size:1rem;font-weight:600;line-height:1.4;min-width:0}
+.dialog .dialogClose{position:static;transform:none;flex-shrink:0;margin:0;color:var(--muted-foreground)}
+.dialog .dialogClose:hover{color:var(--foreground)}
+.dialog>form>section,.dialog>.letterDraftPanel>section,.dialog>div:not(.sourcePanel)>section{overflow:auto;min-height:0;overscroll-behavior:contain}
+.dialog>form>footer,.dialog>.letterDraftPanel>footer,.dialog>div:not(.sourcePanel)>footer{display:flex;flex-direction:row;justify-content:flex-end;gap:.5rem;flex-shrink:0}
+#captureDialog #captureForm{gap:1rem;max-height:85dvh;padding:1rem}
+#captureForm>section{gap:.5rem}
+#captureForm label,.manualLabel{font-size:.8125rem;font-weight:500;line-height:1.5}
+#captureForm label:not(:first-child){margin-top:.25rem}
+#captureDescription{field-sizing:fixed;min-height:8rem;max-height:12rem;resize:vertical}
+#captureSource{font-size:.75rem;line-height:1.5;overflow-wrap:anywhere;text-underline-offset:3px}
+#captureForm .captureHint{font-size:.75rem;line-height:1.5;margin-bottom:.25rem}
+#addDialog #addForm{gap:.875rem;max-height:85dvh}
+#addDescription{field-sizing:fixed;min-height:7.5rem}
+#letterDraftDialog .letterDraftPanel{max-height:85dvh;padding:1rem}
+#letterDraftDialog .prose{font-size:.875rem;line-height:1.65}
+#sourceDialog .sourcePanel h2{font-size:1rem;line-height:1.4}
+#sourceDescription p:last-child,#sourceDescription ul:last-child{margin-bottom:0}
+#sourceDescription:focus-visible{outline:2px solid var(--ring);outline-offset:-3px}
+#profileDrop{min-height:6rem;padding:1rem;gap:.375rem}
+#theme{width:100%;font-size:.875rem}
+.fileDrop:focus-visible,.fileButton:focus-visible{outline:2px solid var(--ring);outline-offset:3px;border-radius:var(--radius)}
+.matchSignal[data-match=any]{color:var(--muted-foreground)}
+.filterGroupTrigger>.matchSignal{width:.875rem;margin-inline:.0625rem}
+.empty h2{font-size:1rem;line-height:1.5}
+.empty p{line-height:1.6;max-width:20rem}
+.summarySection p,.summarySection li,#jobSummary{line-height:1.6}
+#letterSaved[data-state=working]{color:var(--color-blue-700,#1d4ed8)}
+.dark #letterSaved[data-state=working]{color:var(--color-blue-400,#60a5fa)}
+#settingsButton.needsSetup::after{content:'';width:.875rem;height:.875rem;right:-.125rem;top:-.125rem;background:var(--color-amber-500,#f59e0b);mask:url('vendor/lucide/triangle-alert.svg') center/contain no-repeat;box-shadow:none}
+.selectionHeading{gap:.375rem;font-size:.75rem}
+.selectionControls .btn{min-height:2rem}
+#jobsTop .listMeta{font-variant-numeric:tabular-nums}
+@media(max-width:320px){
+ .selectionHeading{flex-wrap:wrap;row-gap:.125rem}
+ .selectionHeading .pageSelection{font-size:.6875rem;gap:.375rem}
+ #exitSelection{padding-inline:.375rem}
+ .selectionControls>.btn{padding-inline:.375rem;gap:.25rem;font-size:.8125rem}
+ .dialog{width:calc(100% - 1rem);max-height:calc(100dvh - 1rem)}
+ .dialog>form,.dialog>.letterDraftPanel{padding:.75rem}
+ .letterSection>header{align-items:flex-start;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+#sourceDialog{max-width:36rem}
+#sourceDialog>.sourcePanel{max-height:85dvh;min-height:0;overflow:hidden}
+#sourceDialog .sourcePanel>header{border-bottom:1px solid var(--border)}
+#sourceDialog #sourceMeta{font-size:.75rem;line-height:1.5;color:var(--muted-foreground);margin-top:.25rem;overflow-wrap:anywhere}
+#sourceDialog #sourceDescription{overflow:auto;min-height:0;font-size:.875rem;line-height:1.65;flex:1}
+
+/* Text hierarchy and shared system messages. */
+#search{font-size:.875rem;line-height:1.5}#search::placeholder{font-size:.8125rem}
+#copyLetter,#letterPdf{font-size:.75rem;min-height:1.75rem;height:1.75rem;padding-inline:.5rem;font-weight:500}
+#copyLetter .uiIcon,#letterPdf .uiIcon{width:.875rem;height:.875rem}
+.sourceBody{overflow:auto;min-height:0;flex:1;padding:1rem;overscroll-behavior:contain}
+.sourceBody>h3{font-size:.75rem;font-weight:500;color:var(--muted-foreground);margin:0 0 .75rem}
+#sourceDialog .sourceBody #sourceDescription{padding:0;overflow:visible}
+#sourceDialog .sourceBody:focus-visible{outline:2px solid var(--ring);outline-offset:-3px}
+#sourceDialog .sourcePanel h2{font-size:1.125rem;line-height:1.4}
+#addCurrentPage{width:100%;margin-bottom:.375rem;font-size:.8125rem}
+
+/* Shared system feedback: compact, semantic and action-first. */
+
+
+/* Feedback uses the shared dialog, field and notice components. */
+#feedbackForm>section{display:grid;gap:.75rem;min-height:0;overflow:auto}#feedbackText{min-height:10rem;max-height:45dvh}#feedbackForm>footer>.btn{width:100%}
+
+
+/* Leave room for Basecoat's outer focus ring inside the scrollable dialog body. */
+#feedbackForm>section{padding:3px;margin:-3px}
+
+.detailNavigation{display:flex;align-items:center;gap:.125rem;flex-shrink:0}.detailPosition{min-width:2.5rem;text-align:center;font-size:.75rem;color:var(--muted-foreground);font-variant-numeric:tabular-nums;white-space:nowrap}.detailNavigation .uiIcon,.detailNavigation img{width:1rem;height:1rem}#jobWarnings{margin-block:.75rem} @media(max-width:340px){.detailPosition{min-width:1.75rem;font-size:.6875rem}.detailNavigation{gap:0}.appHeader{gap:.25rem}.detailNavigation button{width:1.75rem;height:1.75rem}}
+/* Job barriers are persistent content, so their decisive reason must stay readable. */
+#jobWarnings .noticeText{display:block;overflow:visible;-webkit-line-clamp:unset}
+.headerTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.assessmentSections>p{margin:0;font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}.assessmentSections{gap:.875rem}.assessmentSections strong{font-weight:600}#jobWarnings[data-tone=success]{border-color:color-mix(in srgb,var(--notice-success) 25%,var(--border));background:color-mix(in srgb,var(--notice-success) 6%,var(--background))}
